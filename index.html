@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BundleSlide - Digital Products</title>
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #f1c40f;
+            --background-color: #2c3e50;
+            --surface-color: #34495e;
+            --text-color: #ecf0f1;
+            --header-color: #ffffff;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background: var(--surface-color);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--header-color);
+            font-weight: 700;
+            font-size: 2.8em;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #bdc3c7;
+            margin-top: 5px;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background-color: rgba(0,0,0,0.2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product {
+            background-color: var(--surface-color);
+            border: 1px solid #46637f;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            padding: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-image-container {
+            flex: 1 1 300px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid #4a6a8a;
+        }
+        
+        .product-details {
+            flex: 2 1 500px;
+        }
+
+        .product h2 {
+            color: var(--header-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .product ul {
+            list-style-type: '✔ ';
+            padding-left: 20px;
+            color: #bdc3c7;
+        }
+        
+        .product ul b {
+            color: var(--text-color);
+        }
+
+        .product li {
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .price {
+            margin-top: 25px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+        }
+
+        .price .regular-price {
+            text-decoration: line-through;
+            color: #95a5a6;
+            font-size: 0.9em;
+        }
+
+        .price .offer-price {
+            font-weight: 700;
+            color: var(--success-color);
+            font-size: 1.5em;
+        }
+
+        .product-buttons {
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .btn {
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-right: 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        
+        .btn-buy {
+            background: linear-gradient(45deg, var(--primary-color), #2980b9);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        .btn-details {
+            background-color: #7f8c8d;
+        }
+        
+        .btn-details:hover {
+            background-color: #95a5a6;
+        }
+        
+        .btn-consult {
+             background: linear-gradient(45deg, var(--success-color), #27ae60);
+             box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-consult:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+        }
+
+
+        .service-section {
+            background-color: #2c3e50;
+            border: 2px solid var(--primary-color);
+        }
+
+        footer {
+            background-color: var(--surface-color);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: var(--header-color);
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            position: relative;
+            animation: slide-down 0.4s ease-out;
+        }
+        
+        @keyframes slide-down {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            color: #ecf0f1;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: var(--header-color);
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 2px solid #4a6a8a;
+            background: #2c3e50;
+            color: var(--text-color);
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        #error-message {
+            color: var(--danger-color);
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .product {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            nav {
+                padding: 10px;
+            }
+            nav a {
+                padding: 8px 10px;
+                display: block;
+                margin: 5px 0;
+            }
+            .product h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BundleSlide</h1>
+        <p>Your One-Stop Shop for Premium Digital Bundles</p>
+    </header>
+
+    <nav>
+        <a href="#preschool-bundle">Preschool Bundle</a>
+        <a href="#ppt-bundle">PowerPoint Bundle</a>
+        <a href="#ebooks-bundle">eBooks Bundle</a>
+        <a href="#cro-bundle">CRO Checklist</a>
+        <a href="#meta-ads">Meta Ad Services</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Product 1: Preschool Bundle -->
+        <div id="preschool-bundle" class="product">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1583345333805-2e65649b56d0?q=80&w=800&auto=format&fit=crop" alt="A child drawing with colorful pencils" class="product-image">
+            </div>
+            <div class="product-details">
+                <h2>12000+ Preschool & Kindergarten Worksheet Bundle</h2>
+                <ul>
+                    <li><b>2000+ Pages</b> for <b>20 learning activities</b> including Tracing, Coloring, and Matching.</li>
+                    <li><b>1300+ Pages</b> for <b>English Alphabet</b> mastery.</li>
+                    <li><b>350+ Page</b> <b>Hindi Master</b> Worksheet.</li>
+                    <li><b>1000+</b> <b>Cut and Glue</b> & <b>500+</b> <b>Coloring and Drawing</b> Worksheets.</li>
+                    <li>Bonus: An eBook of <b>Bedtime Stories</b> (Hindi & English).</li>
+                    <li><b>100+ Parenting eBooks</b> to guide your journey.</li>
+                    <li><b>Monthly Updates</b> delivered via WhatsApp.</li>
+                    <li><b>Instant & Lifetime Access</b> to Print Anytime Anywhere.</li>
+                </ul>
+                <div class="price">
+                    <span class="regular-price">₹26,993</span>
+                    <span class="offer-price">₹349</span>
+                </div>
+                <div class="product-buttons">
+                    <button class="btn btn-buy" onclick="openCheckoutModal('Preschool Bundle', 349)">Buy Now</button>
+                    <button class="btn btn-details" onclick="checkDetails('Preschool Bundle')">Check Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2: PowerPoint Bundle -->
+        <div id="ppt-bundle" class="product">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=800&auto=format&fit=crop" alt="Professionals collaborating over a presentation" class="product-image">
+            </div>
+            <div class="product-details">
+                <h2>10k+ PowerPoint Infographic Slides & 20k+ Vector Icons</h2>
+                <ul>
+                    <li><b>10K+</b> Premium, Fully Editable Infographics.</li>
+                    <li><b>20K+</b> Vector Icons to enhance your presentations.</li>
+                    <li><b>48 Categories</b> covering all business needs.</li>
+                    <li>Compatible with PowerPoint, Google Slides & Keynote.</li>
+                    <li>Charts are dynamically linked to Excel for easy updates.</li>
+                    <li><b>Lifetime Updates</b> to keep your resources fresh.</li>
+                </ul>
+                <div class="price">
+                    <span class="regular-price">₹4,999</span>
+                    <span class="offer-price">₹299</span>
+                </div>
+                 <div class="product-buttons">
+                    <button class="btn btn-buy" onclick="openCheckoutModal('PowerPoint Bundle', 299)">Buy Now</button>
+                    <button class="btn btn-details" onclick="checkDetails('PowerPoint Bundle')">Check Details</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product 3: Super Kids Mega Bundle -->
+        <div class="product">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?q=80&w=800&auto=format&fit=crop" alt="A child happily playing with educational toys" class="product-image">
+            </div>
+            <div class="product-details">
+                <h2>Super Kids Mega Bundle: A Complete Pre-school Kit</h2>
+                 <ul>
+                    <li><b>2000+ Pages</b> for <b>20 learning activities</b>.</li>
+                    <li><b>1300+ Pages</b> for mastering the <b>English Alphabet</b>.</li>
+                    <li><b>350+ Page</b> <b>Hindi Master</b> Worksheet.</li>
+                    <li><b>1000+</b> <b>Cut and Glue</b> & <b>500+</b> <b>Coloring</b> Worksheets.</li>
+                    <li>Bonus: eBook of <b>Bedtime Stories</b> (Hindi & English).</li>
+                </ul>
+                <div class="price">
+                    <span class="regular-price">₹6,993</span>
+                    <span class="offer-price">₹249</span>
+                </div>
+                 <div class="product-buttons">
+                    <button class="btn btn-buy" onclick="openCheckoutModal('Super Kids Bundle', 249)">Buy Now</button>
+                    <button class="btn btn-details" onclick="checkDetails('Super Kids Bundle')">Check Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 4: eBooks & Audiobooks Bundle -->
+        <div id="ebooks-bundle" class="product">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?q=80&w=800&auto=format&fit=crop" alt="A vast library of books on shelves" class="product-image">
+            </div>
+            <div class="product-details">
+                <h2>1200+ Best-Selling eBooks & 1000+ Life-Changing Audiobooks</h2>
+                <ul>
+                    <li>📚 <b>1200+</b> Best-Selling <b>Ebooks</b> & <b>1000+ Audiobooks</b>.</li>
+                    <li>📖 Popular titles also available in <b>Hindi</b>.</li>
+                    <li>✅ <b>Handpicked Collection</b> across a wide range of genres.</li>
+                    <li>🚀 <b>Elevate</b> your skills and knowledge.</li>
+                    <li>📱 Mobile Friendly PDF & Audio Files.</li>
+                    <li>⚡ <b>Instant and Lifetime</b> Access.</li>
+                </ul>
+                 <div class="price">
+                    <span class="regular-price">₹2,17,800</span>
+                    <span class="offer-price">₹249</span>
+                </div>
+                 <div class="product-buttons">
+                    <button class="btn btn-buy" onclick="openCheckoutModal('eBooks & Audiobooks Bundle', 249)">Buy Now</button>
+                    <button class="btn btn-details" onclick="checkDetails('eBooks & Audiobooks Bundle')">Check Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 5: E-Commerce CRO Checklist -->
+        <div id="cro-bundle" class="product">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=800&auto=format&fit=crop" alt="A team analyzing charts and data for business growth" class="product-image">
+            </div>
+            <div class="product-details">
+                <h2>Unlock E-Commerce Success with Our 300+ Point CRO Checklist!</h2>
+                <ul>
+                    <li>Resolve <b>300+ Conversion Bottlenecks</b> on your Shopify/E-commerce store.</li>
+                    <li>Proven checkpoints that <b>turn traffic into sales</b>.</li>
+                    <li>Step-by-step guide for <b>Conversion Rate Optimization (CRO)</b>.</li>
+                    <li>Implement <b>Expert Strategies</b> to skyrocket customer engagement.</li>
+                    <li><b>Boost Revenue</b> by optimizing every aspect of your website.</li>
+                </ul>
+                 <div class="price">
+                    <span class="regular-price">₹6,999</span>
+                    <span class="offer-price">₹299</span>
+                </div>
+                 <div class="product-buttons">
+                    <button class="btn btn-buy" onclick="openCheckoutModal('E-Commerce CRO Checklist', 299)">Buy Now</button>
+                    <button class="btn btn-details" onclick="checkDetails('E-Commerce CRO Checklist')">Check Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service: Meta Ads -->
+        <div id="meta-ads" class="product service-section">
+            <div class="product-image-container">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop" alt="Social media icons for Facebook and Instagram" class="product-image">
+            </div>
+            <div class="product-details">
+                <h2>🚀 Scale Your Business with Meta Ads!</h2>
+                <p>Struggling to get sales? Reach your ideal customers and skyrocket your revenue with high-converting Facebook & Instagram Ads.</p>
+                <p><b>We Can Help!</b> As experienced performance marketers, we specialize in running profitable Meta Ads that drive sales, leads, and brand growth.</p>
+                <h3>💡 Why Choose Our Meta Ad Services?</h3>
+                <ul>
+                    <li><b>Laser-Targeted Campaigns</b> to reach the right audience.</li>
+                    <li><b>Proven, Data-Driven Strategies</b> that maximize ROI.</li>
+                    <li><b>Conversion-Focused Approach</b> to get more clicks, leads & sales.</li>
+                    <li><b>Transparent Reporting</b> and actionable insights.</li>
+                </ul>
+                 <div class="product-buttons">
+                     <button class="btn btn-consult" onclick="scheduleConsultation()">📞 Schedule a Free Consultation</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2>Enter Your Details</h2>
+            <form id="customer-form">
+                <!-- Hidden fields to store product info -->
+                <input type="hidden" id="product-name" name="productName">
+                <input type="hidden" id="product-amount" name="productAmount">
+                
+                <div class="form-group">
+                    <label for="customer-name">Full Name</label>
+                    <input type="text" id="customer-name" name="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email Address</label>
+                    <input type="email" id="customer-email" name="customerEmail" required>
+                </div>
+                 <div class="form-group">
+                    <label for="customer-mobile">Mobile Number</label>
+                    <input type="tel" id="customer-mobile" name="customerMobile" required>
+                </div>
+                 <div class="form-group">
+                    <label for="customer-city">City</label>
+                    <input type="text" id="customer-city" name="customerCity" required>
+                </div>
+                 <div class="form-group">
+                    <label for="customer-country">Country</label>
+                    <input type="text" id="customer-country" name="customerCountry" value="India" required>
+                </div>
+                <div id="error-message"></div>
+                <button type="submit" class="btn btn-buy" style="width: 100%;">Proceed to Payment</button>
+            </form>
+        </div>
+    </div>
+
+
+    <footer>
+        <p>&copy; 2025 BundleSlide. All Rights Reserved.</p>
+        <p>
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms & Conditions</a> |
+            <a href="#">Contact Us</a>
+        </p>
+    </footer>
+
+    <script>
+        // Modal and Form Elements
+        const modal = document.getElementById('checkout-modal');
+        const customerForm = document.getElementById('customer-form');
+        const productNameInput = document.getElementById('product-name');
+        const productAmountInput = document.getElementById('product-amount');
+        const errorMessage = document.getElementById('error-message');
+
+        // Function to open the modal and pass product info
+        function openCheckoutModal(productName, amount) {
+            productNameInput.value = productName;
+            productAmountInput.value = amount;
+            modal.style.display = 'flex';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modal.style.display = 'none';
+            errorMessage.style.display = 'none';
+            customerForm.reset();
+        }
+        
+        // Close modal if overlay is clicked
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Handle form submission to trigger Razorpay
+        customerForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get data from the form
+            const productName = productNameInput.value;
+            const amount = productAmountInput.value;
+            const customerName = document.getElementById('customer-name').value;
+            const customerEmail = document.getElementById('customer-email').value;
+            const customerMobile = document.getElementById('customer-mobile').value;
+
+            // Simple validation
+            if (!customerName || !customerEmail || !customerMobile) {
+                errorMessage.textContent = 'Please fill out all required fields.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            errorMessage.style.display = 'none';
+
+            // Close the modal before opening Razorpay
+            closeModal();
+
+            // Trigger Razorpay
+            triggerRazorpay(productName, amount, customerName, customerEmail, customerMobile);
+        });
+
+        // Function to trigger Razorpay checkout
+        function triggerRazorpay(productName, amount, name, email, contact) {
+            var options = {
+                "key": "rzp_test_xOEZxFvwx6Daih", // Your Test Key ID
+                "amount": amount * 100, // Amount is in currency subunits.
+                "currency": "INR",
+                "name": "BundleSlide",
+                "description": "Purchase: " + productName,
+                "image": "https://placehold.co/100x100/3498db/ffffff?text=BS",
+                "handler": function (response){
+                    alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+                    console.log("Payment Response:", response);
+                    // Here you would send the payment ID to your server to verify
+                    // and then send the product email to the customer.
+                },
+                "prefill": {
+                    "name": name,
+                    "email": email,
+                    "contact": contact
+                },
+                "notes": {
+                    "product_name": productName
+                },
+                "theme": {
+                    "color": "#3498db"
+                }
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.on('payment.failed', function (response){
+                alert("Payment Failed! Error: " + response.error.description);
+                console.log(response.error);
+            });
+            rzp1.open();
+        }
+
+        function checkDetails(productName) {
+            alert("Showing more details for the '" + productName + "'.");
+        }
+
+        function scheduleConsultation() {
+            alert("Redirecting to the consultation booking page...");
+            window.open('https://calendly.com/', '_blank');
+        }
+    </script>
+
+</body>
+</html>
